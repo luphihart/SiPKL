@@ -1,0 +1,276 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Outfit', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --color-brand: var(--brand-primary);
+}
+
+:root {
+    --brand-primary: #2563eb;
+    --brand-accent: #0f172a;
+    --brand-soft: color-mix(in srgb, var(--brand-primary) 10%, white);
+    --brand-soft-strong: color-mix(in srgb, var(--brand-primary) 16%, white);
+    --brand-border: color-mix(in srgb, var(--brand-primary) 28%, white);
+    --brand-ring: color-mix(in srgb, var(--brand-primary) 22%, transparent);
+    --brand-glow: color-mix(in srgb, var(--brand-primary) 42%, transparent);
+
+    /* Unified Ink Color Tokens */
+    --ink-primary: #0f172a;   /* slate-900 */
+    --ink-body: #334155;      /* slate-700 */
+    --ink-secondary: #64748b; /* slate-500 */
+    --ink-muted: #94a3b8;     /* slate-400 */
+
+    /* Warm Porcelain Canvas */
+    --canvas-bg: #f3f5f9;
+}
+
+@layer base {
+    html {
+        font-family: var(--font-sans);
+        font-size: 16px;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        font-size: 0.875rem;
+        line-height: 1.55;
+        overflow-x: clip;
+        color: var(--ink-body);
+        background-color: var(--canvas-bg);
+        background-image:
+            radial-gradient(at 12% 0%, color-mix(in srgb, var(--brand-primary) 7%, transparent) 0px, transparent 44%),
+            radial-gradient(at 92% 6%, rgba(16, 185, 129, 0.05) 0px, transparent 36%),
+            radial-gradient(at 50% 100%, rgba(99, 102, 241, 0.04) 0px, transparent 42%);
+        background-attachment: fixed;
+        font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-display);
+        letter-spacing: -0.02em;
+    }
+
+    button, input, select, textarea {
+        font-family: var(--font-sans);
+    }
+
+    button:not(:disabled) {
+        cursor: pointer;
+    }
+
+    button:disabled {
+        cursor: not-allowed;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+        accent-color: var(--brand-primary);
+    }
+
+    code, pre, .font-mono {
+        font-family: var(--font-mono);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    input[type="search"],
+    input[type="tel"],
+    input[type="url"],
+    select,
+    textarea {
+        color: var(--ink-primary);
+        transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: var(--ink-muted);
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    input[type="number"]:focus,
+    input[type="date"]:focus,
+    input[type="time"]:focus,
+    input[type="search"]:focus,
+    input[type="tel"]:focus,
+    input[type="url"]:focus,
+    select:focus,
+    textarea:focus {
+        outline: none;
+        border-color: var(--brand-primary);
+        box-shadow: 0 0 0 3.5px var(--brand-ring);
+    }
+
+    table thead th {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--ink-secondary);
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+    }
+
+    table tbody td {
+        color: var(--ink-body);
+    }
+
+    table tbody tr {
+        transition: background-color 120ms ease;
+    }
+
+    table tbody tr:hover {
+        background-color: rgba(241, 245, 249, 0.72);
+    }
+}
+
+.font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+}
+
+.bg-brand {
+    background-color: var(--brand-primary);
+}
+
+.bg-brand-soft {
+    background-color: var(--brand-soft);
+}
+
+.text-brand {
+    color: var(--brand-primary);
+}
+
+.border-brand {
+    border-color: var(--brand-primary);
+}
+
+.border-brand-soft {
+    border-color: var(--brand-border);
+}
+
+.btn-brand {
+    background: linear-gradient(135deg, var(--brand-primary), color-mix(in srgb, var(--brand-primary) 78%, #0f172a));
+    color: #ffffff;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 8px 18px -6px var(--brand-glow);
+    transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+}
+
+.btn-brand:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 12px 24px -8px color-mix(in srgb, var(--brand-primary) 58%, transparent);
+}
+
+.btn-brand:active {
+    transform: translateY(0);
+}
+
+/* Floating Obsidian Navigation Rail */
+.sidebar-rail {
+    background:
+        radial-gradient(circle at 18% 0%, color-mix(in srgb, var(--brand-primary) 26%, transparent) 0%, transparent 42%),
+        linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
+    box-shadow:
+        0 20px 44px -18px rgba(15, 23, 42, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Tactile Porcelain Surface Card */
+.surface-card {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(226, 232, 240, 0.85);
+    box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.025),
+        0 10px 28px -16px rgba(15, 23, 42, 0.08);
+}
+
+/* Interactive Bento Tile */
+.bento-card {
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid rgba(226, 232, 240, 0.85);
+    box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.025),
+        0 12px 28px -16px rgba(15, 23, 42, 0.08);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.bento-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--brand-border);
+    box-shadow:
+        0 6px 14px rgba(15, 23, 42, 0.04),
+        0 20px 36px -18px color-mix(in srgb, var(--brand-primary) 24%, rgba(15, 23, 42, 0.12));
+}
+
+/* Sculptural Dark Hero Surface */
+.hero-mesh {
+    background:
+        radial-gradient(circle at 86% 14%, color-mix(in srgb, var(--brand-primary) 52%, transparent) 0%, transparent 48%),
+        radial-gradient(circle at 14% 92%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
+        linear-gradient(135deg, #090f1d 0%, #111b33 58%, #0f172a 100%);
+    box-shadow:
+        0 24px 48px -22px rgba(15, 23, 42, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.dot-pattern {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.grid-pattern {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.35);
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, 0.55);
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+@media print {
+    body {
+        background: #ffffff !important;
+    }
+    .no-print {
+        display: none !important;
+    }
+}
