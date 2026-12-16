@@ -210,7 +210,7 @@
                         </div>
                     </div>
                 @empty
-                    <p class="py-10 text-center text-sm text-slate-400">Belum ada presensi tercatat pada tanggal ini.</p>
+                    <p class="py-10 text-center text-sm text-slate-500">Belum ada presensi tercatat pada tanggal ini.</p>
                 @endforelse
             </div>
 
@@ -273,7 +273,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="5" class="py-10 text-center text-slate-400">Belum ada presensi tercatat pada tanggal ini.</td></tr>
+                            <tr><td colspan="5" class="py-10 text-center text-slate-500">Belum ada presensi tercatat pada tanggal ini.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
@@ -319,7 +319,7 @@
                             </tr>
                         </template>
                         <tr x-show="filteredUnrecorded.length === 0">
-                            <td colspan="4" class="py-10 text-center text-sm" :class="unrecordedAll.length === 0 ? 'text-emerald-700' : 'text-slate-400'">
+                            <td colspan="4" class="py-10 text-center text-sm" :class="unrecordedAll.length === 0 ? 'text-emerald-700' : 'text-slate-500'">
                                 <span x-text="unrecordedAll.length === 0 ? 'Semua siswa aktif sudah tercatat presensinya pada tanggal ini.' : 'Tidak ada siswa yang cocok dengan pencarian Anda.'"></span>
                             </td>
                         </tr>
@@ -343,14 +343,14 @@
     </div>
 
     {{-- Modal Pop-up Input Presensi Manual --}}
-    <div x-show="manualOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+    <div x-show="manualOpen" x-cloak class="modal-backdrop">
         <div @click.outside="manualOpen = false" class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 shadow-xl border border-slate-200">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
                 <div>
                     <h3 class="text-base font-bold text-slate-900">Input Presensi Manual</h3>
                     <p x-show="manualStudentLabel" class="text-xs text-slate-500" x-text="manualStudentLabel"></p>
                 </div>
-                <button type="button" @click="manualOpen = false" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 cursor-pointer">&times;</button>
+                <button type="button" @click="manualOpen = false" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 cursor-pointer" aria-label="Tutup"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg></button>
             </div>
             <form method="POST" action="{{ route('admin.attendances.manual') }}" class="space-y-3.5">
                 @csrf
@@ -400,14 +400,14 @@
     </div>
 
     {{-- Modal Pop-up Koreksi Presensi --}}
-    <div x-show="correctOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+    <div x-show="correctOpen" x-cloak class="modal-backdrop">
         <div @click.outside="correctOpen = false" class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl border border-slate-200">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
                 <div>
                     <h3 class="text-base font-bold text-slate-900">Koreksi Presensi</h3>
                     <p class="text-xs text-slate-500" x-text="correctStudentName"></p>
                 </div>
-                <button type="button" @click="correctOpen = false" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 cursor-pointer">&times;</button>
+                <button type="button" @click="correctOpen = false" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 cursor-pointer" aria-label="Tutup"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg></button>
             </div>
             <form method="POST" :action="correctAction" class="space-y-3.5">
                 @csrf

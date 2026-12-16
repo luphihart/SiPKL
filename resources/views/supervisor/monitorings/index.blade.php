@@ -69,7 +69,7 @@
                                 </label>
                             @endforeach
                         </div>
-                        <input type="text" name="answers[{{ $q->id }}][notes]" placeholder="Catatan aspek (opsional)" class="w-full rounded-lg border border-slate-200 px-2.5 py-1 text-xs">
+                        <input type="text" name="answers[{{ $q->id }}][notes]" placeholder="Catatan aspek (opsional)" class="w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs">
                     </div>
                 @endforeach
             </div>
@@ -89,7 +89,7 @@
                 </div>
             </div>
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Lampiran Foto Dokumentasi * <span class="font-normal text-slate-400">(Wajib 1 foto JPG/PNG/WebP, maks 10 MB)</span></label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Lampiran Foto Dokumentasi * <span class="font-normal text-slate-500">(Wajib 1 foto JPG/PNG/WebP, maks 10 MB)</span></label>
                 <input type="file" name="photos[]" required accept=".jpg,.jpeg,.png,.webp" class="w-full text-xs text-slate-700 file:mr-2 file:rounded-lg file:border-0 file:bg-slate-100 file:px-3 py-1.5 file:font-semibold">
             </div>
 
@@ -112,13 +112,13 @@
                                 {{ $m->monitoring_date->translatedFormat('d M Y') }} &middot; {{ $m->placement?->company?->name }} &middot; Oleh: {{ $m->monitor->name }}
                             </div>
                             <p class="mt-2 text-xs text-slate-700 line-clamp-2">{{ $m->progress_notes }}</p>
-                            <div class="mt-1.5 text-xs text-slate-400">{{ $m->answers->count() }} aspek dinilai &middot; {{ $m->attachments->count() }} foto</div>
+                            <div class="mt-1.5 text-xs text-slate-500">{{ $m->answers->count() }} aspek dinilai &middot; {{ $m->attachments->count() }} foto</div>
                         </div>
                         <a href="{{ route('supervisor.monitorings.show', $m) }}" class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-brand hover:bg-slate-50">Detail</a>
                     </div>
                 </div>
             @empty
-                <p class="py-8 text-center text-sm text-slate-400">Belum ada catatan monitoring.</p>
+                <p class="py-8 text-center text-sm text-slate-500">Belum ada catatan monitoring.</p>
             @endforelse
         </div>
         <div class="mt-4">{{ $monitorings->links() }}</div>

@@ -111,7 +111,62 @@
                 </button>
             </div>
 
-            <div class="overflow-x-auto">
+            {{-- Mobile Card List (< sm) --}}
+            <div class="space-y-3 sm:hidden">
+                @forelse($selectedCompany->shifts as $shift)
+                    @php
+                        $sampleWin = $shift->computeWindowsForDate(now());
+                        $shiftJson = [
+                            'url' => route('admin.work-schedules.shifts.update', $shift),
+                            'name' => $shift->name,
+                            'start_time' => substr($shift->start_time, 0, 5),
+                            'end_time' => substr($shift->end_time, 0, 5),
+                            'late_tolerance_minutes' => $shift->late_tolerance_minutes,
+                            'check_in_open_before_minutes' => $shift->check_in_open_before_minutes,
+                            'check_in_close_after_minutes' => $shift->check_in_close_after_minutes,
+                            'check_out_close_after_minutes' => $shift->check_out_close_after_minutes,
+                            'is_active' => (bool) $shift->is_active,
+                        ];
+                    @endphp
+                    <div class="rounded-2xl border border-slate-200/90 bg-slate-50/50 p-4 space-y-2.5 {{ $shift->is_active ? '' : 'opacity-60' }}">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">{{ $shift->name }}</div>
+                                <div class="mt-0.5 font-mono text-xs font-semibold text-slate-700 tabular-nums">{{ substr($shift->start_time, 0, 5) }} &ndash; {{ substr($shift->end_time, 0, 5) }} WIB</div>
+                            </div>
+                            <span class="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold {{ $shift->is_active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500' }}">
+                                {{ $shift->is_active ? 'Aktif' : 'Nonaktif' }}
+                            </span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600 tabular-nums">
+                            @if($shift->is_overnight)
+                                <span class="rounded-full bg-indigo-50 border border-indigo-200 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">Lintas Hari (+1)</span>
+                            @endif
+                            <span>Telat: <strong>{{ $shift->late_tolerance_minutes }} mnt</strong></span>
+                            <span>&middot;</span>
+                            <span>Masuk: <strong class="font-mono text-slate-800">{{ $sampleWin['check_in_open']->format('H:i') }}&ndash;{{ $sampleWin['check_in_close']->format('H:i') }}</strong></span>
+                            <span>&middot;</span>
+                            <span>Pulang: <strong class="font-mono text-slate-800">{{ $sampleWin['end_time']->format('H:i') }}&ndash;{{ $sampleWin['check_out_close']->format('H:i') }}</strong></span>
+                        </div>
+                        <div class="flex items-center justify-end gap-2 border-t border-slate-200/70 pt-2.5">
+                            <button type="button" @click="openEditShift(@js($shiftJson))" class="btn-secondary">Edit</button>
+                            <form method="POST" action="{{ route('admin.work-schedules.shifts.destroy', $shift) }}" class="inline"
+                                  onsubmit="return confirm('Hapus shift {{ $shift->name }}?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn-danger-soft">Hapus</button>
+                            </form>
+                        </div>
+                    </div>
+                @empty
+                    <p class="py-8 text-center text-sm text-slate-500">
+                        Belum ada shift. Klik <strong>+ Tambah Shift</strong> untuk menambahkan jadwal shift perusahaan.
+                    </p>
+                @endforelse
+            </div>
+
+            {{-- Desktop Table (>= sm) --}}
+            <div class="hidden sm:block overflow-x-auto">
                 <table class="w-full text-left text-sm">
                     <thead class="border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
                         <tr>
@@ -164,23 +219,18 @@
                                     </span>
                                 </td>
                                 <td class="py-3.5 pl-3 text-right whitespace-nowrap space-x-1.5">
-                                    <button type="button" @click="openEditShift(@js($shiftJson))"
-                                            class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
-                                        Edit
-                                    </button>
+                                    <button type="button" @click="openEditShift(@js($shiftJson))" class="btn-secondary">Edit</button>
                                     <form method="POST" action="{{ route('admin.work-schedules.shifts.destroy', $shift) }}" class="inline"
                                           onsubmit="return confirm('Hapus shift {{ $shift->name }}?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-xs font-semibold text-rose-600 hover:bg-rose-50 cursor-pointer">
-                                            Hapus
-                                        </button>
+                                        <button type="submit" class="btn-danger-soft">Hapus</button>
                                     </form>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="py-8 text-center text-sm text-slate-400">
+                                <td colspan="6" class="py-8 text-center text-sm text-slate-500">
                                     Belum ada shift. Klik <strong>+ Tambah Shift</strong> untuk menambahkan jadwal shift perusahaan.
                                 </td>
                             </tr>
@@ -191,11 +241,11 @@
         </div>
 
         {{-- Modal Tambah Shift --}}
-        <div x-show="addShiftOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-xs">
+        <div x-show="addShiftOpen" x-cloak class="modal-backdrop">
             <div @click.away="addShiftOpen = false" class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <h3 class="text-base font-bold text-slate-900">Tambah Shift Baru</h3>
-                    <button type="button" @click="addShiftOpen = false" class="text-slate-400 hover:text-slate-600 cursor-pointer">&times;</button>
+                    <button type="button" @click="addShiftOpen = false" class="text-slate-500 hover:text-slate-600 cursor-pointer" aria-label="Tutup"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg></button>
                 </div>
                 <form method="POST" action="{{ route('admin.work-schedules.shifts.store', $selectedCompany) }}" class="space-y-4">
                     @csrf
@@ -240,11 +290,11 @@
         </div>
 
         {{-- Modal Edit Shift --}}
-        <div x-show="editShiftOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-xs">
+        <div x-show="editShiftOpen" x-cloak class="modal-backdrop">
             <div @click.away="editShiftOpen = false" class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <h3 class="text-base font-bold text-slate-900">Edit Shift</h3>
-                    <button type="button" @click="editShiftOpen = false" class="text-slate-400 hover:text-slate-600 cursor-pointer">&times;</button>
+                    <button type="button" @click="editShiftOpen = false" class="text-slate-500 hover:text-slate-600 cursor-pointer" aria-label="Tutup"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg></button>
                 </div>
                 <form method="POST" :action="editShift.url" class="space-y-4">
                     @csrf

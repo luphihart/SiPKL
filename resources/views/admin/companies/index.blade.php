@@ -132,12 +132,55 @@
 
         <div class="xl:col-span-2 surface-card rounded-2xl p-5">
             <h2 class="text-base font-bold text-slate-900 mb-4">Daftar Perusahaan ({{ $companies->total() }})</h2>
-            <div class="overflow-x-auto">
+            {{-- Mobile Card List (< sm) --}}
+            <div class="space-y-2.5 sm:hidden">
+                @forelse($companies as $c)
+                    @php
+                        $companyPayload = [
+                            'update_url' => route('admin.companies.update', $c),
+                            'name' => $c->name, 'industry_type' => $c->industry_type, 'address' => $c->address,
+                            'phone' => $c->phone, 'email' => $c->email, 'contact_person' => $c->contact_person,
+                            'latitude' => $c->latitude, 'longitude' => $c->longitude,
+                            'radius_meters' => $c->radius_meters, 'max_gps_accuracy_meters' => $c->max_gps_accuracy_meters,
+                            'is_active' => $c->is_active,
+                        ];
+                    @endphp
+                    <div class="rounded-xl border border-slate-200/90 bg-slate-50/50 p-3.5 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-sm font-bold text-slate-900">{{ $c->name }}</div>
+                                <div class="text-xs text-slate-500 line-clamp-2">{{ $c->address }}</div>
+                            </div>
+                            <span class="shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold {{ $c->is_active ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-700' }}">
+                                {{ $c->placements_count }} siswa
+                            </span>
+                        </div>
+                        <div class="text-xs text-slate-600">
+                            <span class="font-mono">{{ $c->latitude }}, {{ $c->longitude }}</span> &middot; Radius {{ $c->radius_meters }}m
+                        </div>
+                        <div class="flex items-center justify-end gap-1.5 border-t border-slate-200/70 pt-2">
+                            <button type="button" @click='openEdit(@json($companyPayload))' class="btn-secondary px-3 py-1 text-xs">Edit</button>
+                            <form method="POST" action="{{ route('admin.companies.destroy', $c) }}" class="inline" onsubmit="return confirm('Hapus perusahaan ini?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn-danger-soft px-3 py-1 text-xs">Hapus</button>
+                            </form>
+                        </div>
+                    </div>
+                @empty
+                    <p class="py-8 text-center text-sm text-slate-500">
+                        {{ ($search !== '' || $status !== '') ? 'Tidak ada perusahaan yang cocok dengan pencarian Anda.' : 'Belum ada data perusahaan.' }}
+                    </p>
+                @endforelse
+            </div>
+
+            {{-- Desktop Table (>= sm) --}}
+            <div class="hidden sm:block overflow-x-auto">
                 <table class="w-full text-left text-sm">
                     <thead class="border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
                         <tr>
                             <th class="py-2 pr-3">Perusahaan</th>
-                            <th class="py-2 px-3">Koordinat & Geofence</th>
+                            <th class="py-2 px-3">Koordinat &amp; Geofence</th>
                             <th class="py-2 px-3">Penempatan</th>
                             <th class="py-2 pl-3 text-right">Aksi</th>
                         </tr>
@@ -147,16 +190,10 @@
                             @php
                                 $companyPayload = [
                                     'update_url' => route('admin.companies.update', $c),
-                                    'name' => $c->name,
-                                    'industry_type' => $c->industry_type,
-                                    'address' => $c->address,
-                                    'phone' => $c->phone,
-                                    'email' => $c->email,
-                                    'contact_person' => $c->contact_person,
-                                    'latitude' => $c->latitude,
-                                    'longitude' => $c->longitude,
-                                    'radius_meters' => $c->radius_meters,
-                                    'max_gps_accuracy_meters' => $c->max_gps_accuracy_meters,
+                                    'name' => $c->name, 'industry_type' => $c->industry_type, 'address' => $c->address,
+                                    'phone' => $c->phone, 'email' => $c->email, 'contact_person' => $c->contact_person,
+                                    'latitude' => $c->latitude, 'longitude' => $c->longitude,
+                                    'radius_meters' => $c->radius_meters, 'max_gps_accuracy_meters' => $c->max_gps_accuracy_meters,
                                     'is_active' => $c->is_active,
                                 ];
                             @endphp
@@ -173,20 +210,18 @@
                                     <div>Radius: <strong>{{ $c->radius_meters }}m</strong> &middot; Akurasi &le; {{ $c->max_gps_accuracy_meters }}m</div>
                                 </td>
                                 <td class="py-3 px-3 text-xs text-slate-700">{{ $c->placements_count }} siswa</td>
-                                <td class="py-3 pl-3 text-right whitespace-nowrap">
-                                    <button type="button"
-                                            @click='openEdit(@json($companyPayload))'
-                                            class="text-xs font-semibold text-brand hover:underline mr-2 cursor-pointer">Edit</button>
+                                <td class="py-3 pl-3 text-right whitespace-nowrap space-x-1.5">
+                                    <button type="button" @click='openEdit(@json($companyPayload))' class="btn-secondary px-2.5 py-1 text-xs">Edit</button>
                                     <form method="POST" action="{{ route('admin.companies.destroy', $c) }}" class="inline" onsubmit="return confirm('Hapus perusahaan ini?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="text-xs font-semibold text-rose-600 hover:underline cursor-pointer">Hapus</button>
+                                        <button type="submit" class="btn-danger-soft px-2.5 py-1 text-xs">Hapus</button>
                                     </form>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="py-6 text-center text-slate-400">
+                                <td colspan="4" class="py-6 text-center text-slate-500">
                                     {{ ($search !== '' || $status !== '') ? 'Tidak ada perusahaan yang cocok dengan pencarian Anda.' : 'Belum ada data perusahaan.' }}
                                 </td>
                             </tr>
@@ -199,11 +234,11 @@
     </div>
 
     {{-- Modal Pop-up Edit Perusahaan --}}
-    <div x-show="editOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+    <div x-show="editOpen" x-cloak class="modal-backdrop">
         <div @click.outside="editOpen = false" class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 shadow-xl border border-slate-200">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
                 <h3 class="text-base font-bold text-slate-900">Edit Perusahaan</h3>
-                <button type="button" @click="editOpen = false" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer">&times;</button>
+                <button type="button" @click="editOpen = false" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-700 cursor-pointer" aria-label="Tutup"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg></button>
             </div>
             <form method="POST" :action="editAction" class="space-y-4">
                 @csrf
@@ -264,14 +299,14 @@
     </div>
 
     {{-- Modal Pop-up Import Perusahaan --}}
-    <div x-show="importOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+    <div x-show="importOpen" x-cloak class="modal-backdrop">
         <div @click.outside="importOpen = false" class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 shadow-xl border border-slate-200 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3">
                 <div>
                     <h3 class="text-base font-bold text-slate-900">Import Perusahaan (XLSX / CSV)</h3>
                     <p class="text-xs text-slate-500">Hingga 1.000 baris dengan validasi all-or-nothing</p>
                 </div>
-                <button type="button" @click="importOpen = false" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer">&times;</button>
+                <button type="button" @click="importOpen = false" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-700 cursor-pointer" aria-label="Tutup"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg></button>
             </div>
 
             <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs">

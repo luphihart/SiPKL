@@ -58,7 +58,40 @@
 
     <div class="lg:col-span-2 surface-card rounded-2xl p-5">
         <h2 class="text-base font-bold text-slate-900 mb-4">Daftar Kelas</h2>
-        <div class="overflow-x-auto">
+        <div class="space-y-2.5 sm:hidden">
+            @forelse($classes as $c)
+                @php
+                    $classPayload = [
+                        'update_url' => route('admin.classes.update', $c),
+                        'major_id' => $c->major_id, 'name' => $c->name, 'grade_level' => $c->grade_level,
+                        'academic_year' => $c->academic_year, 'is_active' => $c->is_active,
+                    ];
+                @endphp
+                <div class="rounded-xl border border-slate-200/90 bg-slate-50/50 p-3.5 space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="text-sm font-bold text-slate-900">{{ $c->name }}</div>
+                            <div class="text-xs text-slate-500">{{ $c->major?->code }} &mdash; {{ $c->major?->name }}</div>
+                        </div>
+                        <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">{{ $c->student_profiles_count }} siswa</span>
+                    </div>
+                    <div class="flex items-center justify-between border-t border-slate-200/70 pt-2 text-xs">
+                        <span class="text-slate-500">TA {{ $c->academic_year }}</span>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" @click='openEdit(@json($classPayload))' class="btn-secondary px-3 py-1 text-xs">Edit</button>
+                            <form method="POST" action="{{ route('admin.classes.destroy', $c) }}" class="inline" onsubmit="return confirm('Hapus kelas ini?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn-danger-soft px-3 py-1 text-xs">Hapus</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <p class="py-8 text-center text-sm text-slate-500">Belum ada data kelas.</p>
+            @endforelse
+        </div>
+        <div class="hidden sm:block overflow-x-auto">
             <table class="w-full text-left text-sm">
                 <thead class="border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
                     <tr>
@@ -74,11 +107,8 @@
                         @php
                             $classPayload = [
                                 'update_url' => route('admin.classes.update', $c),
-                                'major_id' => $c->major_id,
-                                'name' => $c->name,
-                                'grade_level' => $c->grade_level,
-                                'academic_year' => $c->academic_year,
-                                'is_active' => $c->is_active,
+                                'major_id' => $c->major_id, 'name' => $c->name, 'grade_level' => $c->grade_level,
+                                'academic_year' => $c->academic_year, 'is_active' => $c->is_active,
                             ];
                         @endphp
                         <tr>
@@ -89,17 +119,17 @@
                             <td class="py-3 px-3 text-slate-700">{{ $c->major?->code }} &mdash; {{ $c->major?->name }}</td>
                             <td class="py-3 px-3 text-slate-700">{{ $c->academic_year }}</td>
                             <td class="py-3 px-3 text-xs text-slate-700">{{ $c->student_profiles_count }} siswa</td>
-                            <td class="py-3 pl-3 text-right whitespace-nowrap">
-                                <button type="button" @click='openEdit(@json($classPayload))' class="text-xs font-semibold text-brand hover:underline mr-2 cursor-pointer">Edit</button>
+                            <td class="py-3 pl-3 text-right whitespace-nowrap space-x-1.5">
+                                <button type="button" @click='openEdit(@json($classPayload))' class="btn-secondary px-2.5 py-1 text-xs">Edit</button>
                                 <form method="POST" action="{{ route('admin.classes.destroy', $c) }}" class="inline" onsubmit="return confirm('Hapus kelas ini?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="text-xs font-semibold text-rose-600 hover:underline cursor-pointer">Hapus</button>
+                                    <button type="submit" class="btn-danger-soft px-2.5 py-1 text-xs">Hapus</button>
                                 </form>
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="5" class="py-6 text-center text-slate-400">Belum ada data kelas.</td></tr>
+                        <tr><td colspan="5" class="py-6 text-center text-slate-500">Belum ada data kelas.</td></tr>
                     @endforelse
                 </tbody>
             </table>
@@ -107,11 +137,11 @@
     </div>
 
     {{-- Modal Pop-up Edit Kelas --}}
-    <div x-show="editOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+    <div x-show="editOpen" x-cloak class="modal-backdrop">
         <div @click.outside="editOpen = false" class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl border border-slate-200">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
                 <h3 class="text-base font-bold text-slate-900">Edit Kelas</h3>
-                <button type="button" @click="editOpen = false" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 cursor-pointer">&times;</button>
+                <button type="button" @click="editOpen = false" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 cursor-pointer" aria-label="Tutup"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg></button>
             </div>
             <form method="POST" :action="editAction" class="space-y-3">
                 @csrf

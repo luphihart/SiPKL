@@ -36,9 +36,9 @@
                     </tr>
                 @empty
                     <tr>
-                        <td class="border-r border-slate-200 px-3 py-2 text-center text-slate-400">-</td>
-                        <td class="border-r border-slate-200 px-3 py-2 italic text-slate-400">Belum ada indikator</td>
-                        <td class="border-r border-slate-200 px-3 py-2 text-center text-slate-400">-</td>
+                        <td class="border-r border-slate-200 px-3 py-2 text-center text-slate-500">-</td>
+                        <td class="border-r border-slate-200 px-3 py-2 italic text-slate-500">Belum ada indikator</td>
+                        <td class="border-r border-slate-200 px-3 py-2 text-center text-slate-500">-</td>
                     </tr>
                 @endforelse
             @endforeach

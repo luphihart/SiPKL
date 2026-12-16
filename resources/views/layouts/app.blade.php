@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="{{ $branding['theme_primary'] }}">
     <link rel="manifest" href="{{ route('pwa.manifest') }}">
-    <link rel="icon" type="image/svg+xml" href="{{ asset('icons/icon.svg') }}">
+    <link rel="icon" href="{{ ! empty($branding['school_logo_path']) ? asset('storage/'.$branding['school_logo_path']) : asset('icons/icon.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -70,7 +70,7 @@
             : 'text-slate-300 hover:bg-white/[0.07] hover:text-white font-medium';
         $iconColor = $active ? 'text-white' : 'text-slate-400 group-hover:text-slate-200';
         $svgPath = $icons[$iconKey] ?? $icons['dashboard'];
-        $iconHtml = '<svg class="h-[18px] w-[18px] shrink-0 transition-colors '.$iconColor.'" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85">'.$svgPath.'</svg>';
+        $iconHtml = '<svg class="h-4.5 w-4.5 shrink-0 transition-colors '.$iconColor.'" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85">'.$svgPath.'</svg>';
         $badgeHtml = ($badge && $badge > 0)
             ? '<span class="ml-auto inline-flex items-center justify-center rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums '.($active ? 'bg-white/25 text-white' : 'bg-rose-500/90 text-white').'">'.$badge.'</span>'
             : '';
@@ -142,7 +142,7 @@
                 <button type="button" @click="toggle('utama')"
                         class="flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400 hover:text-slate-200 transition cursor-pointer">
                     <span>Utama</span>
-                    <svg class="h-3.5 w-3.5 transition-transform duration-200" :class="groups.utama ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <svg class="h-3.5 w-3.5 transition-transform duration-200" :class="groups.utama ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                     </svg>
                 </button>
@@ -159,7 +159,7 @@
                     <button type="button" @click="toggle('siswa')"
                             class="flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400 hover:text-slate-200 transition cursor-pointer">
                         <span>Kegiatan PKL</span>
-                        <svg class="h-3.5 w-3.5 transition-transform duration-200" :class="groups.siswa ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <svg class="h-3.5 w-3.5 transition-transform duration-200" :class="groups.siswa ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
@@ -178,7 +178,7 @@
                     <button type="button" @click="toggle('pembimbingan')"
                             class="flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400 hover:text-slate-200 transition cursor-pointer">
                         <span>Pembimbingan</span>
-                        <svg class="h-3.5 w-3.5 transition-transform duration-200" :class="groups.pembimbingan ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <svg class="h-3.5 w-3.5 transition-transform duration-200" :class="groups.pembimbingan ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
@@ -203,7 +203,7 @@
                     <button type="button" @click="toggle('master')"
                             class="flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400 hover:text-slate-200 transition cursor-pointer">
                         <span>Data Master</span>
-                        <svg class="h-3.5 w-3.5 transition-transform duration-200" :class="groups.master ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <svg class="h-3.5 w-3.5 transition-transform duration-200" :class="groups.master ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
@@ -224,7 +224,7 @@
                     <button type="button" @click="toggle('operasional')"
                             class="flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400 hover:text-slate-200 transition cursor-pointer">
                         <span>Operasional</span>
-                        <svg class="h-3.5 w-3.5 transition-transform duration-200" :class="groups.operasional ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <svg class="h-3.5 w-3.5 transition-transform duration-200" :class="groups.operasional ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
@@ -245,7 +245,7 @@
                     <button type="button" @click="toggle('laporan')"
                             class="flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400 hover:text-slate-200 transition cursor-pointer">
                         <span>Sistem</span>
-                        <svg class="h-3.5 w-3.5 transition-transform duration-200" :class="groups.laporan ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <svg class="h-3.5 w-3.5 transition-transform duration-200" :class="groups.laporan ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
@@ -275,7 +275,7 @@
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" title="Keluar" class="rounded-lg p-1.5 text-slate-400 hover:bg-rose-500/20 hover:text-rose-300 transition cursor-pointer">
-                        <svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                        <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9"/>
                         </svg>
                     </button>
@@ -296,14 +296,14 @@
                         </svg>
                     </button>
                     <button @click="toggleDesktopSidebar()" class="hidden lg:inline-flex rounded-xl p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition cursor-pointer" title="Tampilkan / Sembunyikan Menu">
-                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h10.5m-10.5 5.25h16.5"/>
                         </svg>
                     </button>
                     <div class="min-w-0 flex items-baseline gap-2.5">
                         <h1 class="truncate font-display text-base font-bold tracking-tight text-slate-900 sm:text-lg">@yield('title', 'Dashboard')</h1>
                         @hasSection('subtitle')
-                            <span class="hidden truncate text-xs font-medium text-slate-400 md:inline">&middot; @yield('subtitle')</span>
+                            <span class="hidden truncate text-xs font-medium text-slate-500 md:inline">&middot; @yield('subtitle')</span>
                         @endif
                     </div>
                 </div>
@@ -350,7 +350,7 @@
         </header>
 
         {{-- Main Content --}}
-        <main class="flex-1 p-4 pb-28 lg:px-7 lg:py-6 lg:pb-10">
+        <main class="flex-1 p-4 {{ $authUser->isStudent() ? 'pb-28' : 'pb-8' }} lg:px-7 lg:py-6 lg:pb-10">
             <div class="mx-auto max-w-7xl">
                 @if(session('success'))
                     <div x-data="{ show: true }" x-show="show" x-transition class="mb-5 flex items-center justify-between gap-3 rounded-2xl border border-emerald-200/90 bg-emerald-50/95 px-4 py-3 text-sm text-emerald-900 shadow-xs no-print">
@@ -358,7 +358,9 @@
                             <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white text-xs font-bold">&#10003;</span>
                             <span class="font-medium">{{ session('success') }}</span>
                         </div>
-                        <button type="button" @click="show = false" class="text-emerald-700/70 hover:text-emerald-900 cursor-pointer">&times;</button>
+                        <button type="button" @click="show = false" aria-label="Tutup" class="rounded-lg p-1 text-emerald-700/80 hover:bg-emerald-100 hover:text-emerald-900 transition">
+                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+                        </button>
                     </div>
                 @endif
 
@@ -368,7 +370,9 @@
                             <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-rose-500 text-white text-xs font-bold">!</span>
                             <span class="font-medium">{{ session('error') }}</span>
                         </div>
-                        <button type="button" @click="show = false" class="text-rose-700/70 hover:text-rose-900 cursor-pointer">&times;</button>
+                        <button type="button" @click="show = false" aria-label="Tutup" class="rounded-lg p-1 text-rose-700/80 hover:bg-rose-100 hover:text-rose-900 transition">
+                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+                        </button>
                     </div>
                 @endif
 
@@ -379,7 +383,9 @@
                                 <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-rose-500 text-white text-xs font-bold">!</span>
                                 <span class="font-medium leading-relaxed">{{ $errors->first() }}</span>
                             </div>
-                            <button type="button" @click="show = false" class="text-rose-700/70 hover:text-rose-900 cursor-pointer">&times;</button>
+                            <button type="button" @click="show = false" aria-label="Tutup" class="rounded-lg p-1 text-rose-700/80 hover:bg-rose-100 hover:text-rose-900 transition">
+                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+                            </button>
                         </div>
                     @else
                         <div class="mb-5 rounded-2xl border border-rose-200/90 bg-rose-50/95 px-4 py-3.5 text-sm text-rose-900 shadow-xs no-print">
@@ -404,11 +410,11 @@
             @endphp
             <nav class="fixed inset-x-3 bottom-3 z-30 grid grid-cols-5 items-end rounded-2xl border border-white/10 bg-slate-950/95 px-1.5 py-2 shadow-2xl shadow-slate-950/35 backdrop-blur-md lg:hidden no-print">
                 <a href="{{ route('dashboard') }}" class="flex flex-col items-center gap-0.5 rounded-xl py-1 text-xs font-semibold transition {{ request()->routeIs('dashboard') ? 'text-white font-bold' : 'text-slate-400 hover:text-slate-200' }}">
-                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">{!! $icons['dashboard'] !!}</svg>
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85">{!! $icons['dashboard'] !!}</svg>
                     <span>Beranda</span>
                 </a>
                 <a href="{{ route('student.journals.index') }}" class="flex flex-col items-center gap-0.5 rounded-xl py-1 text-xs font-semibold transition {{ request()->routeIs('student.journals.*') ? 'text-white font-bold' : 'text-slate-400 hover:text-slate-200' }}">
-                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">{!! $icons['book'] !!}</svg>
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85">{!! $icons['book'] !!}</svg>
                     <span>Jurnal</span>
                 </a>
                 <a href="{{ route('student.attendance.index') }}" class="flex flex-col items-center -mt-7 pb-0.5 transition group">
@@ -418,11 +424,11 @@
                     <span class="mt-1 text-xs {{ $isAttendanceActive ? 'font-bold text-white' : 'font-semibold text-slate-300' }}">Presensi</span>
                 </a>
                 <a href="{{ route('student.leaves.index') }}" class="flex flex-col items-center gap-0.5 rounded-xl py-1 text-xs font-semibold transition {{ request()->routeIs('student.leaves.*') ? 'text-white font-bold' : 'text-slate-400 hover:text-slate-200' }}">
-                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">{!! $icons['envelope'] !!}</svg>
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85">{!! $icons['envelope'] !!}</svg>
                     <span>Izin</span>
                 </a>
                 <a href="{{ route('student.card') }}" class="flex flex-col items-center gap-0.5 rounded-xl py-1 text-xs font-semibold transition {{ request()->routeIs('student.card*') ? 'text-white font-bold' : 'text-slate-400 hover:text-slate-200' }}">
-                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">{!! $icons['card'] !!}</svg>
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85">{!! $icons['card'] !!}</svg>
                     <span>Kartu</span>
                 </a>
             </nav>

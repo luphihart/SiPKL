@@ -87,7 +87,7 @@
                                 <span>Bukti</span>
                             </a>
                         @else
-                            <span class="text-slate-400">Tanpa lampiran</span>
+                            <span class="text-slate-500">Tanpa lampiran</span>
                         @endif
 
                         <div class="flex items-center gap-1.5">
@@ -108,7 +108,7 @@
                     </div>
                 </div>
             @empty
-                <p class="py-10 text-center text-sm text-slate-400">Tidak ada data pengajuan izin.</p>
+                <p class="py-10 text-center text-sm text-slate-500">Tidak ada data pengajuan izin.</p>
             @endforelse
         </div>
 
@@ -135,7 +135,7 @@
                                 <div class="font-semibold text-slate-900">{{ $lv->student->name }}</div>
                                 <div class="text-xs text-slate-500">{{ $lv->placement?->company?->name ?? '-' }}</div>
                                 @if($lv->student->studentProfile?->schoolClass?->name)
-                                    <div class="text-xs text-slate-400">{{ $lv->student->studentProfile->schoolClass->name }}</div>
+                                    <div class="text-xs text-slate-500">{{ $lv->student->studentProfile->schoolClass->name }}</div>
                                 @endif
                             </td>
                             <td class="py-3.5 px-3 whitespace-nowrap">
@@ -165,7 +165,7 @@
                                 </span>
                                 @if($lv->decider)
                                     <div class="mt-1 text-xs text-slate-500">{{ $lv->decider->name }}</div>
-                                    <div class="text-xs text-slate-400">{{ $lv->decided_at?->translatedFormat('d M Y, H:i') }}</div>
+                                    <div class="text-xs text-slate-500">{{ $lv->decided_at?->translatedFormat('d M Y, H:i') }}</div>
                                 @endif
                             </td>
                             <td class="py-3.5 pl-3 text-right whitespace-nowrap space-x-1.5">
@@ -186,7 +186,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="py-10 text-center text-sm text-slate-400">Tidak ada data pengajuan izin.</td>
+                            <td colspan="5" class="py-10 text-center text-sm text-slate-500">Tidak ada data pengajuan izin.</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -199,7 +199,7 @@
     {{-- Pop-up Modal Detail & Proses Pengajuan Izin --}}
     <div x-show="modalOpen && selected"
          x-cloak
-         class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 sm:p-5 backdrop-blur-xs"
+         class="modal-backdrop p-3 sm:p-5"
          @click.self="closeModal()">
         <div class="w-full max-w-xl rounded-2xl bg-white shadow-2xl border border-slate-200 flex flex-col max-h-[90vh] overflow-hidden">
             {{-- Modal Header --}}
@@ -213,7 +213,7 @@
                               x-text="selected?.type_label"></span>
                         <span class="text-xs font-medium text-slate-500" x-text="selected?.days_label"></span>
                     </div>
-                    <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug" x-text="selected?.student_name"></h3>
+                    <h3 class="text-base font-bold text-slate-900 leading-snug" x-text="selected?.student_name"></h3>
                     <div class="text-xs text-slate-500">
                         <span x-show="selected?.student_class && selected?.student_class !== '-'" x-text="selected?.student_class + ' · '"></span>
                         <span x-text="selected?.company_name"></span>
@@ -221,7 +221,7 @@
                 </div>
                 <button type="button"
                         @click="closeModal()"
-                        class="shrink-0 rounded-xl p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+                        class="shrink-0 rounded-xl p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
                         aria-label="Tutup">
                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
@@ -256,7 +256,7 @@
                         </a>
                     </template>
                     <template x-if="!selected?.attachment_url">
-                        <p class="text-xs text-slate-400">Tanpa lampiran bukti.</p>
+                        <p class="text-xs text-slate-500">Tanpa lampiran bukti.</p>
                     </template>
                 </div>
 
@@ -265,7 +265,7 @@
                     <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs space-y-1">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <span class="text-slate-500">Diproses oleh <strong class="text-slate-900" x-text="selected.decider_name"></strong></span>
-                            <span class="text-slate-400" x-text="selected.decided_at"></span>
+                            <span class="text-slate-500" x-text="selected.decided_at"></span>
                         </div>
                         <p x-show="selected?.decision_notes" class="text-slate-700 pt-1" x-text="'Catatan: ' + selected.decision_notes"></p>
                     </div>
@@ -281,7 +281,7 @@
                                       x-model="decisionNotes"
                                       rows="2"
                                       placeholder="Tambahkan catatan persetujuan atau alasan penolakan..."
-                                      class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none"></textarea>
+                                      class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none"></textarea>
                         </div>
                         <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2.5">
                             <button type="button"

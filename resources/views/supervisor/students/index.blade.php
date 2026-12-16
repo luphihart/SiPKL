@@ -50,7 +50,7 @@
                 </div>
             </div>
         @empty
-            <p class="py-8 text-center text-sm text-slate-400">Belum ada siswa bimbingan.</p>
+            <p class="py-8 text-center text-sm text-slate-500">Belum ada siswa bimbingan.</p>
         @endforelse
     </div>
 
@@ -84,7 +84,7 @@
                             @if($pl->assessment)
                                 <span class="rounded-full px-2.5 py-0.5 font-semibold {{ $pl->assessment->status->badgeClass() }}">{{ $pl->assessment->status->label() }}</span>
                             @else
-                                <span class="text-slate-400">Belum dinilai</span>
+                                <span class="text-slate-500">Belum dinilai</span>
                             @endif
                         </td>
                         <td class="py-3 pl-3 text-right whitespace-nowrap space-x-2 text-xs">
@@ -95,7 +95,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="5" class="py-8 text-center text-slate-400">Belum ada siswa bimbingan.</td></tr>
+                    <tr><td colspan="5" class="py-8 text-center text-slate-500">Belum ada siswa bimbingan.</td></tr>
                 @endforelse
             </tbody>
         </table>

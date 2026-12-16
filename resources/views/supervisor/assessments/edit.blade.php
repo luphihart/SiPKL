@@ -216,11 +216,11 @@
 
     {{-- Modal Import Lembar Nilai 1 Siswa (Format Tabel Vertikal persis Contoh) --}}
     @if(! $isFinalized)
-        <div x-show="singleImportModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-xs">
+        <div x-show="singleImportModal" x-cloak class="modal-backdrop">
             <div @click.away="singleImportModal = false" class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <h3 class="text-base font-bold text-slate-900">Import Lembar Nilai — {{ $placement->student->name }}</h3>
-                    <button type="button" @click="singleImportModal = false" class="text-slate-400 hover:text-slate-600 cursor-pointer">&times;</button>
+                    <button type="button" @click="singleImportModal = false" class="text-slate-500 hover:text-slate-600 cursor-pointer" aria-label="Tutup"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg></button>
                 </div>
 
                 <form method="POST" action="{{ route('supervisor.assessments.single-import.store', $placement) }}" enctype="multipart/form-data" class="space-y-4">

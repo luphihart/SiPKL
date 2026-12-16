@@ -38,10 +38,10 @@
                     $isActive = $activeConversation && $activeConversation->id === $conv->id;
                 @endphp
                 <a href="{{ route('chat.index', ['conversation' => $conv->id]) }}"
-                   class="block px-4 py-3 transition {{ $isActive ? 'bg-blue-50/80 border-l-4 border-brand' : 'hover:bg-slate-50' }}">
+                   class="block px-4 py-3 transition {{ $isActive ? 'bg-brand-soft border-l-4 border-brand' : 'hover:bg-slate-50' }}">
                     <div class="flex items-center justify-between gap-2">
                         <span class="truncate text-sm font-bold text-slate-900">{{ $other->name }}</span>
-                        <span class="shrink-0 text-xs text-slate-400">{{ $conv->last_message_at?->diffForHumans(null, true) }}</span>
+                        <span class="shrink-0 text-xs text-slate-500">{{ $conv->last_message_at?->diffForHumans(null, true) }}</span>
                     </div>
                     <div class="mt-0.5 flex items-center justify-between gap-2">
                         <span class="text-xs text-slate-500">{{ $other->role->label() }}</span>
@@ -54,7 +54,7 @@
                     @endif
                 </a>
             @empty
-                <div class="p-6 text-center text-xs text-slate-400">Belum ada percakapan. Pilih pengguna di atas untuk mulai mengobrol.</div>
+                <div class="p-6 text-center text-xs text-slate-500">Belum ada percakapan. Pilih pengguna di atas untuk mulai mengobrol.</div>
             @endforelse
         </div>
     </div>
@@ -104,11 +104,11 @@
                     <div class="flex {{ $mine ? 'justify-end' : 'justify-start' }}">
                         <div class="max-w-[80%] rounded-2xl px-4 py-2.5 text-sm shadow-xs {{ $mine ? 'bg-brand text-white rounded-br-sm' : 'bg-white border border-slate-200 text-slate-900 rounded-bl-sm' }}">
                             <div class="whitespace-pre-line break-words">{{ $msg->body }}</div>
-                            <div class="mt-1 text-xs {{ $mine ? 'text-white/75 text-right' : 'text-slate-400' }}">{{ $msg->created_at->format('H:i') }}</div>
+                            <div class="mt-1 text-xs {{ $mine ? 'text-white/80 text-right' : 'text-slate-500' }}">{{ $msg->created_at->format('H:i') }}</div>
                         </div>
                     </div>
                 @empty
-                    <div class="py-10 text-center text-xs text-slate-400">Belum ada pesan. Kirim pesan pertama Anda.</div>
+                    <div class="py-10 text-center text-xs text-slate-500">Belum ada pesan. Kirim pesan pertama Anda.</div>
                 @endforelse
             </div>
 
@@ -126,7 +126,7 @@
                 </form>
             @endif
         @else
-            <div class="flex flex-1 items-center justify-center p-8 text-center text-sm text-slate-400">
+            <div class="flex flex-1 items-center justify-center p-8 text-center text-sm text-slate-500">
                 Pilih percakapan di sebelah kiri atau mulai chat baru dengan pengguna aktif.
             </div>
         @endif
@@ -164,7 +164,7 @@
                         bodyEl.className = 'whitespace-pre-line break-words';
                         bodyEl.textContent = m.body;
                         const timeEl = document.createElement('div');
-                        timeEl.className = 'mt-1 text-xs ' + (m.is_mine ? 'text-white/75 text-right' : 'text-slate-400');
+                        timeEl.className = 'mt-1 text-xs ' + (m.is_mine ? 'text-white/75 text-right' : 'text-slate-500');
                         timeEl.textContent = m.time;
                         bubble.appendChild(bodyEl);
                         bubble.appendChild(timeEl);

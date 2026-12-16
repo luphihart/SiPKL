@@ -91,7 +91,7 @@
                     @if($m->follow_up)<p class="mt-1 text-slate-500"><strong>Tindak lanjut:</strong> {{ $m->follow_up }}</p>@endif
                 </div>
             @empty
-                <p class="text-sm text-slate-400">Belum ada catatan monitoring.</p>
+                <p class="text-sm text-slate-500">Belum ada catatan monitoring.</p>
             @endforelse
         </div>
     </div>

@@ -91,7 +91,7 @@
                     </div>
                 </div>
             @empty
-                <p class="py-8 text-center text-sm text-slate-400">Tidak ada jurnal untuk direview.</p>
+                <p class="py-8 text-center text-sm text-slate-500">Tidak ada jurnal untuk direview.</p>
             @endforelse
         </div>
 
@@ -141,7 +141,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="4" class="py-8 text-center text-slate-400">Tidak ada jurnal untuk direview.</td></tr>
+                        <tr><td colspan="4" class="py-8 text-center text-slate-500">Tidak ada jurnal untuk direview.</td></tr>
                     @endforelse
                 </tbody>
             </table>
@@ -152,7 +152,7 @@
     {{-- Pop-up Modal Review Jurnal --}}
     <div x-show="reviewOpen && selected"
          x-cloak
-         class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 sm:p-5 backdrop-blur-xs"
+         class="modal-backdrop p-3 sm:p-5"
          @click.self="closeReview()">
         <div class="w-full max-w-2xl rounded-2xl bg-white shadow-2xl border border-slate-200 flex flex-col max-h-[90vh] overflow-hidden">
             {{-- Modal Header --}}
@@ -164,7 +164,7 @@
                               x-text="selected?.status_label"></span>
                         <span class="text-xs font-medium text-slate-500" x-text="selected?.date_label"></span>
                     </div>
-                    <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug" x-text="selected?.title"></h3>
+                    <h3 class="text-base font-bold text-slate-900 leading-snug" x-text="selected?.title"></h3>
                     <div class="text-xs text-slate-500">
                         <span class="font-semibold text-slate-700" x-text="selected?.student_name"></span>
                         <span x-show="selected?.student_class && selected?.student_class !== '-'" x-text="'(' + selected?.student_class + ')'"></span>
@@ -174,7 +174,7 @@
                 </div>
                 <button type="button"
                         @click="closeReview()"
-                        class="shrink-0 rounded-xl p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+                        class="shrink-0 rounded-xl p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
                         aria-label="Tutup">
                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
@@ -195,7 +195,7 @@
                 <template x-if="selected?.competencies_learned">
                     <div>
                         <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Kompetensi yang Dipelajari</div>
-                        <div class="rounded-xl border border-blue-100 bg-blue-50/50 p-3.5 text-sm text-slate-700 whitespace-pre-line leading-relaxed"
+                        <div class="rounded-xl border border-brand/20 bg-brand/5 p-3.5 text-sm text-slate-700 whitespace-pre-line leading-relaxed"
                              x-text="selected?.competencies_learned"></div>
                     </div>
                 </template>
@@ -234,7 +234,7 @@
                                                   :class="rev.action === 'approved' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'"
                                                   x-text="rev.action_label"></span>
                                         </div>
-                                        <span class="text-slate-400" x-text="rev.created_at"></span>
+                                        <span class="text-slate-500" x-text="rev.created_at"></span>
                                     </div>
                                     <p x-show="rev.notes" class="text-slate-700 whitespace-pre-line" x-text="rev.notes"></p>
                                 </div>
@@ -256,7 +256,7 @@
                                   x-model="reviewNotes"
                                   rows="3"
                                   placeholder="Berikan masukan atau alasan revisi (wajib diisi jika meminta revisi)..."
-                                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none"></textarea>
+                                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none"></textarea>
                         @error('notes')
                             <p class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p>
                         @enderror

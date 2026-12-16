@@ -3,7 +3,7 @@
 @section('title', 'Import Siswa (XLSX / CSV)')
 
 @section('content')
-<div class="max-w-4xl space-y-6">
+<div class="mx-auto max-w-4xl space-y-6">
     <div class="surface-card rounded-2xl p-6">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>

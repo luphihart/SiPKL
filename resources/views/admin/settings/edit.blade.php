@@ -39,7 +39,7 @@
                         class="shrink-0 lg:w-full rounded-xl px-3.5 py-2.5 text-left transition cursor-pointer">
                     <div class="text-xs font-bold whitespace-nowrap">{{ $item['label'] }}</div>
                     <div class="hidden lg:block text-[11px] mt-0.5"
-                         :class="tab === '{{ $item['id'] }}' ? 'text-slate-300' : 'text-slate-400'">
+                         :class="tab === '{{ $item['id'] }}' ? 'text-slate-300' : 'text-slate-500'">
                         {{ $item['desc'] }}
                     </div>
                 </button>
@@ -100,7 +100,7 @@
                         @endif
                     </div>
                     <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-2.5">
-                        <label class="block text-xs font-bold text-slate-800">Logo Kop Kanan <span class="font-normal text-slate-400">(Opsional)</span></label>
+                        <label class="block text-xs font-bold text-slate-800">Logo Kop Kanan <span class="font-normal text-slate-500">(Opsional)</span></label>
                         <input type="file" name="kop_right_logo" accept="image/*" class="w-full text-xs text-slate-700 file:mr-2.5 file:rounded-lg file:border-0 file:bg-slate-900 file:px-3 py-1.5 file:text-xs file:font-semibold file:text-white">
                         <p class="text-[11px] text-slate-500">Mis. Logo Tut Wuri Handayani untuk Kop PDF nilai (maks 10 MB).</p>
                         @if(! empty($settings['kop_right_logo_path']))
@@ -254,12 +254,12 @@
                             <input type="number" step="0.5" name="assessment_industry_weight" value="{{ old('assessment_industry_weight', $settings['assessment_industry_weight'] ?? 60) }}" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal TTD PDF Nilai <span class="font-normal text-slate-400">(Opsional)</span></label>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal TTD PDF Nilai <span class="font-normal text-slate-500">(Opsional)</span></label>
                             <input type="date" name="assessment_pdf_date" value="{{ old('assessment_pdf_date', $settings['assessment_pdf_date'] ?? '') }}" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm">
                             <p class="mt-1 text-[11px] text-slate-500">Kosongkan agar otomatis mengikuti tanggal selesai PKL siswa.</p>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Kota TTD PDF Nilai <span class="font-normal text-slate-400">(Opsional)</span></label>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Kota TTD PDF Nilai <span class="font-normal text-slate-500">(Opsional)</span></label>
                             <input type="text" name="assessment_pdf_city" value="{{ old('assessment_pdf_city', $settings['assessment_pdf_city'] ?? '') }}" placeholder="mis. Pati" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm">
                         </div>
                     </div>

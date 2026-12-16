@@ -143,7 +143,7 @@
             @keydown.escape="open = false"
             autocomplete="off"
             placeholder="{{ $placeholder }}"
-            class="w-full rounded-xl border bg-white pr-14 text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none {{ $compact ? 'px-3 py-2 text-xs' : 'px-3.5 py-2 text-sm' }}"
+            class="w-full rounded-xl border bg-white pr-14 text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none {{ $compact ? 'px-3 py-2 text-xs' : 'px-3.5 py-2 text-sm' }}"
             :class="errorMsg ? 'border-rose-400 ring-1 ring-rose-200' : 'border-slate-300'"
         >
 
@@ -188,7 +188,7 @@
                 @mouseenter="highlighted = idx"
                 class="flex w-full items-start justify-between gap-2 px-3.5 py-2 text-left transition cursor-pointer"
                 :class="{
-                    'bg-blue-50 text-slate-900': idx === highlighted || opt.value === selectedValue,
+                    'bg-brand-soft text-slate-900': idx === highlighted || opt.value === selectedValue,
                     'text-slate-700 hover:bg-slate-50': idx !== highlighted && opt.value !== selectedValue
                 }"
             >
@@ -196,13 +196,13 @@
                     <div class="truncate font-semibold {{ $compact ? 'text-xs' : 'text-sm' }}" x-text="opt.label"></div>
                     <div x-show="opt.meta" class="truncate text-xs text-slate-500" x-text="opt.meta"></div>
                 </div>
-                <svg x-show="opt.value === selectedValue" class="h-4 w-4 shrink-0 text-brand mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <svg x-show="opt.value === selectedValue" class="h-4 w-4 shrink-0 text-brand mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/>
                 </svg>
             </button>
         </template>
 
-        <div x-show="filtered.length === 0" class="px-3.5 py-3 text-center text-xs text-slate-400">
+        <div x-show="filtered.length === 0" class="px-3.5 py-3 text-center text-xs text-slate-500">
             {{ $emptyText }}
         </div>
 

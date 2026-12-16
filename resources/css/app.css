@@ -92,6 +92,7 @@
     input[type="url"],
     select,
     textarea {
+        background-color: #ffffff;
         color: var(--ink-primary);
         transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
     }
@@ -99,6 +100,14 @@
     input::placeholder,
     textarea::placeholder {
         color: var(--ink-muted);
+    }
+
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus {
+        -webkit-text-fill-color: var(--ink-primary);
+        box-shadow: 0 0 0 1000px #ffffff inset;
+        transition: background-color 5000s ease-in-out 0s;
     }
 
     input[type="text"]:focus,
@@ -182,6 +191,53 @@
 
 .btn-brand:active {
     transform: translateY(0);
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    color: #334155;
+    font-weight: 600;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.btn-secondary:hover {
+    background-color: #f8fafc;
+    border-color: #94a3b8;
+    color: #0f172a;
+}
+
+.btn-danger-soft {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    border: 1px solid #fecdd3;
+    background-color: #fff1f2;
+    color: #be123c;
+    font-weight: 600;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.btn-danger-soft:hover {
+    background-color: #ffe4e6;
+    border-color: #fda4af;
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(2, 6, 23, 0.55);
+    padding: 1rem;
+    backdrop-filter: blur(4px);
 }
 
 /* Floating Obsidian Navigation Rail */

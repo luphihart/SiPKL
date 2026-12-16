@@ -33,22 +33,22 @@
                     @method('PUT')
                     <div class="grid grid-cols-1 gap-2 sm:grid-cols-12 items-center">
                         <div class="sm:col-span-2">
-                            <label class="block text-xs text-slate-400">Urutan</label>
-                            <input type="number" name="sort_order" value="{{ $q->sort_order }}" class="w-full rounded-lg border border-slate-300 px-2 py-1 text-xs">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Urutan</label>
+                            <input type="number" name="sort_order" value="{{ $q->sort_order }}" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs">
                         </div>
                         <div class="sm:col-span-7">
-                            <label class="block text-xs text-slate-400">Pertanyaan / Aspek</label>
-                            <input type="text" name="question_text" value="{{ $q->question_text }}" required class="w-full rounded-lg border border-slate-300 px-2.5 py-1 text-sm font-medium">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Pertanyaan / Aspek</label>
+                            <input type="text" name="question_text" value="{{ $q->question_text }}" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium">
                         </div>
                         <div class="sm:col-span-3 flex items-center justify-end gap-2 pt-3">
-                            <label class="inline-flex items-center gap-1.5 text-xs">
+                            <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 cursor-pointer">
                                 <input type="checkbox" name="is_active" value="1" @checked($q->is_active) class="rounded border-slate-300">
                                 Aktif
                             </label>
-                            <button type="submit" class="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white cursor-pointer">Simpan</button>
+                            <button type="submit" class="rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 transition">Simpan</button>
                         </div>
                     </div>
-                    <input type="text" name="description" value="{{ $q->description }}" placeholder="Deskripsi indikator..." class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs text-slate-700">
+                    <input type="text" name="description" value="{{ $q->description }}" placeholder="Deskripsi indikator..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-700">
                 </form>
             @endforeach
         </div>

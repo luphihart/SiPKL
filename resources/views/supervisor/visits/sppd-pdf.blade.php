@@ -12,9 +12,9 @@
             box-sizing: border-box;
         }
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            color: #111827;
-            font-size: 10.5pt;
+            font-family: DejaVu Sans, sans-serif;
+            color: #0f172a;
+            font-size: 10pt;
             line-height: 1.45;
             margin: 0;
             padding: 0;

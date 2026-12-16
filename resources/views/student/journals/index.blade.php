@@ -89,7 +89,7 @@
                 </div>
             </div>
         @empty
-            <div class="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-400">
+            <div class="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
                 Belum ada jurnal harian. Mulai catat kegiatan PKL Anda hari ini.
             </div>
         @endforelse
@@ -98,11 +98,11 @@
     <div>{{ $journals->links() }}</div>
 
     {{-- Modal Pop-up Edit Jurnal Harian --}}
-    <div x-show="editOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+    <div x-show="editOpen" x-cloak class="modal-backdrop">
         <div @click.outside="editOpen = false" class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 shadow-xl border border-slate-200">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
                 <h3 class="text-base font-bold text-slate-900">Edit Jurnal Harian</h3>
-                <button type="button" @click="editOpen = false" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 cursor-pointer">&times;</button>
+                <button type="button" @click="editOpen = false" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 cursor-pointer" aria-label="Tutup"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg></button>
             </div>
             <form method="POST" :action="editAction" enctype="multipart/form-data" class="space-y-4">
                 @csrf
@@ -138,7 +138,7 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">
                         <span x-text="editForm.attachments.length > 0 ? 'Ganti Foto Dokumentasi' : 'Foto Dokumentasi *'"></span>
-                        <span class="font-normal text-slate-400" x-text="editForm.attachments.length > 0 ? '(Kosongkan jika tetap memakai foto saat ini, maks 10 MB)' : '(Wajib 1 foto JPG/PNG/WebP, maks 10 MB)'"></span>
+                        <span class="font-normal text-slate-500" x-text="editForm.attachments.length > 0 ? '(Kosongkan jika tetap memakai foto saat ini, maks 10 MB)' : '(Wajib 1 foto JPG/PNG/WebP, maks 10 MB)'"></span>
                     </label>
                     <input type="file" x-ref="editAttachments" name="attachments[]" :required="editForm.attachments.length === 0" accept=".jpg,.jpeg,.png,.webp" class="w-full text-xs text-slate-700 file:mr-2 file:rounded-lg file:border-0 file:bg-slate-100 file:px-3 py-1.5 file:font-semibold">
                 </div>

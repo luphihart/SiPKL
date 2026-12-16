@@ -4,12 +4,12 @@
 @section('subtitle', $journal->journal_date->translatedFormat('l, d M Y'))
 
 @section('content')
-<div class="max-w-3xl space-y-6">
+<div class="mx-auto max-w-3xl space-y-6">
     <div class="surface-card rounded-2xl p-6 space-y-4">
         <div class="flex items-start justify-between gap-3">
             <div>
                 <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold {{ $journal->status->badgeClass() }}">{{ $journal->status->label() }}</span>
-                <h2 class="mt-2 text-xl font-bold text-slate-900">{{ $journal->title }}</h2>
+                <h2 class="mt-2 text-lg sm:text-xl font-bold text-slate-900">{{ $journal->title }}</h2>
                 <div class="text-xs text-slate-500">{{ $journal->placement?->company?->name }}</div>
             </div>
             @can('update', $journal)
@@ -47,12 +47,12 @@
                 <div class="rounded-xl border border-slate-100 bg-slate-50 p-3.5 text-xs">
                     <div class="flex justify-between font-semibold text-slate-900">
                         <span>{{ $rev->reviewer->name }} ({{ $rev->action === 'approved' ? 'Disetujui' : 'Perlu Revisi' }})</span>
-                        <span class="text-slate-400">{{ $rev->created_at->format('d/m/Y H:i') }}</span>
+                        <span class="text-slate-500">{{ $rev->created_at->format('d/m/Y H:i') }}</span>
                     </div>
                     @if($rev->notes)<p class="mt-1 text-slate-700">{{ $rev->notes }}</p>@endif
                 </div>
             @empty
-                <p class="text-xs text-slate-400">Belum ada riwayat review.</p>
+                <p class="text-xs text-slate-500">Belum ada riwayat review.</p>
             @endforelse
         </div>
     </div>

@@ -3,7 +3,7 @@
 @section('title', $journal->exists ? 'Edit Jurnal Harian' : 'Tulis Jurnal Harian')
 
 @section('content')
-<div class="max-w-3xl surface-card rounded-2xl p-6">
+<div class="mx-auto max-w-3xl surface-card rounded-2xl p-6">
     <form method="POST"
           action="{{ $journal->exists ? route('student.journals.update', $journal) : route('student.journals.store') }}"
           enctype="multipart/form-data" class="space-y-4">
@@ -35,7 +35,7 @@
         <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">
                 {{ $hasExistingPhoto ? 'Ganti Foto Dokumentasi Jurnal' : 'Foto Dokumentasi Jurnal *' }}
-                <span class="font-normal text-slate-400">
+                <span class="font-normal text-slate-500">
                     {{ $hasExistingPhoto ? '(Kosongkan jika tetap memakai foto saat ini, 1 foto JPG/PNG/WebP, maks 10 MB)' : '(Wajib 1 foto JPG/PNG/WebP, maks 10 MB)' }}
                 </span>
             </label>

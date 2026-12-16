@@ -60,7 +60,7 @@
                     </div>
                 </div>
             @empty
-                <p class="py-8 text-center text-sm text-slate-400">Belum ada penempatan siswa.</p>
+                <p class="py-8 text-center text-sm text-slate-500">Belum ada penempatan siswa.</p>
             @endforelse
         </div>
 
@@ -91,7 +91,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="4" class="py-8 text-center text-slate-400">Belum ada penempatan siswa.</td></tr>
+                        <tr><td colspan="4" class="py-8 text-center text-slate-500">Belum ada penempatan siswa.</td></tr>
                     @endforelse
                 </tbody>
             </table>

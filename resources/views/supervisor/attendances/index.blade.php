@@ -157,7 +157,7 @@
                         @endif
                     </div>
                 @empty
-                    <p class="py-8 text-center text-sm text-slate-400">Belum ada presensi siswa bimbingan pada tanggal ini.</p>
+                    <p class="py-8 text-center text-sm text-slate-500">Belum ada presensi siswa bimbingan pada tanggal ini.</p>
                 @endforelse
             </div>
 
@@ -211,7 +211,7 @@
                                         <a href="{{ route('files.attendance', [$att, 'check_out']) }}" target="_blank" class="rounded-lg bg-brand-soft px-2.5 py-1 font-semibold text-brand hover:opacity-85">Pulang</a>
                                     @endif
                                     @if(! $att->check_in_photo_path && ! $att->check_out_photo_path && ! auth()->user()->isAdmin())
-                                        <span class="text-slate-400">-</span>
+                                        <span class="text-slate-500">-</span>
                                     @endif
                                     @if(auth()->user()->isAdmin())
                                         <form method="POST" action="{{ route('admin.attendances.destroy', $att) }}" class="inline"
@@ -224,7 +224,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="5" class="py-10 text-center text-slate-400">Belum ada presensi siswa bimbingan pada tanggal ini.</td></tr>
+                            <tr><td colspan="5" class="py-10 text-center text-slate-500">Belum ada presensi siswa bimbingan pada tanggal ini.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
@@ -265,7 +265,7 @@
                             </tr>
                         </template>
                         <tr x-show="filteredUnrecorded.length === 0">
-                            <td colspan="3" class="py-8 text-center text-sm text-slate-400">
+                            <td colspan="3" class="py-8 text-center text-sm text-slate-500">
                                 Semua siswa bimbingan sudah tercatat presensinya pada tanggal ini.
                             </td>
                         </tr>

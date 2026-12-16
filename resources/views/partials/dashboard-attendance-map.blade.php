@@ -44,7 +44,7 @@
             <div class="space-y-2 overflow-y-auto max-h-80 sm:max-h-[360px] pr-1">
                 @forelse($points as $idx => $pt)
                     <div onclick="window.focusAttendanceMarker && window.focusAttendanceMarker({{ $idx }})"
-                         class="cursor-pointer rounded-xl border border-slate-200/80 bg-slate-50/60 px-3.5 py-2.5 hover:border-blue-300 hover:bg-white transition">
+                         class="cursor-pointer rounded-xl border border-slate-200/80 bg-slate-50/60 px-3.5 py-2.5 hover:border-brand/40 hover:bg-white transition">
                         <div class="flex items-center justify-between gap-2">
                             <span class="truncate text-sm font-bold text-slate-900">{{ $pt['student_name'] }}</span>
                             <span class="shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold {{ $pt['status_badge'] }}">
@@ -56,7 +56,7 @@
                         </div>
                     </div>
                 @empty
-                    <div class="rounded-xl border border-dashed border-slate-200 bg-slate-50/60 p-6 text-center text-xs text-slate-400">
+                    <div class="rounded-xl border border-dashed border-slate-200 bg-slate-50/60 p-6 text-center text-xs text-slate-500">
                         Belum ada data lokasi presensi GPS{{ $mapData['selected_date'] ? ' pada tanggal ini' : '' }}.
                     </div>
                 @endforelse

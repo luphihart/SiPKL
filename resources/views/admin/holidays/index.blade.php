@@ -25,7 +25,7 @@
 
     {{-- Baris Sinkronisasi Hari Libur Nasional --}}
     <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <h2 class="text-sm sm:text-base font-bold text-slate-900">Sinkronisasi Libur Nasional</h2>
+        <h2 class="text-base font-bold text-slate-900">Sinkronisasi Libur Nasional</h2>
         <form method="POST"
               action="{{ route('admin.holidays.sync') }}"
               @submit="syncing = true"
@@ -100,7 +100,47 @@
                     </select>
                 </form>
             </div>
-            <div class="overflow-x-auto">
+            {{-- Mobile Card List (< sm) --}}
+            <div class="space-y-3 sm:hidden">
+                @forelse($holidays as $h)
+                    @php
+                        $holidayPayload = [
+                            'update_url' => route('admin.holidays.update', $h),
+                            'date' => $h->date->toDateString(),
+                            'name' => $h->name,
+                            'scope' => $h->scope,
+                            'company_id' => $h->company_id,
+                        ];
+                    @endphp
+                    <div class="rounded-2xl border border-slate-200/90 bg-slate-50/50 p-4 space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-sm font-bold text-slate-900">{{ $h->name }}</div>
+                                <div class="text-xs font-medium text-slate-500 mt-0.5">{{ $h->date->translatedFormat('D, d M Y') }}</div>
+                            </div>
+                            <span class="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold {{ $h->scope === 'national' ? 'bg-brand-soft text-brand' : ($h->scope === 'school' ? 'bg-amber-50 text-amber-700' : 'bg-slate-100 text-slate-700') }}">
+                                {{ $h->scopeLabel() }}
+                            </span>
+                        </div>
+                        @if($h->company)
+                            <div class="text-xs text-slate-600">{{ $h->company->name }}</div>
+                        @endif
+                        <div class="flex items-center justify-end gap-2 border-t border-slate-200/70 pt-2.5">
+                            <button type="button" @click='openEdit(@json($holidayPayload))' class="btn-secondary">Edit</button>
+                            <form method="POST" action="{{ route('admin.holidays.destroy', $h) }}" class="inline" onsubmit="return confirm('Hapus hari libur ini?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn-danger-soft">Hapus</button>
+                            </form>
+                        </div>
+                    </div>
+                @empty
+                    <p class="py-8 text-center text-sm text-slate-500">Belum ada hari libur terdaftar{{ $selectedYear ? " untuk tahun {$selectedYear}" : '' }}.</p>
+                @endforelse
+            </div>
+
+            {{-- Desktop Table (>= sm) --}}
+            <div class="hidden sm:block overflow-x-auto">
                 <table class="w-full text-left text-sm">
                     <thead class="border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
                         <tr>
@@ -125,22 +165,22 @@
                                 <td class="py-3 pr-3 font-medium text-slate-900 whitespace-nowrap">{{ $h->date->translatedFormat('D, d M Y') }}</td>
                                 <td class="py-3 px-3 text-slate-900">{{ $h->name }}</td>
                                 <td class="py-3 px-3 text-xs text-slate-700 whitespace-nowrap">
-                                    <span class="rounded-full px-2.5 py-0.5 font-semibold {{ $h->scope === 'national' ? 'bg-blue-50 text-blue-700' : ($h->scope === 'school' ? 'bg-amber-50 text-amber-700' : 'bg-slate-100 text-slate-700') }}">
+                                    <span class="rounded-full px-2.5 py-0.5 font-semibold {{ $h->scope === 'national' ? 'bg-brand-soft text-brand' : ($h->scope === 'school' ? 'bg-amber-50 text-amber-700' : 'bg-slate-100 text-slate-700') }}">
                                         {{ $h->scopeLabel() }}
                                     </span>
                                     @if($h->company)<div class="mt-0.5 text-slate-500">{{ $h->company->name }}</div>@endif
                                 </td>
-                                <td class="py-3 pl-3 text-right whitespace-nowrap">
-                                    <button type="button" @click='openEdit(@json($holidayPayload))' class="text-xs font-semibold text-brand hover:underline mr-2 cursor-pointer">Edit</button>
+                                <td class="py-3 pl-3 text-right whitespace-nowrap space-x-1.5">
+                                    <button type="button" @click='openEdit(@json($holidayPayload))' class="btn-secondary">Edit</button>
                                     <form method="POST" action="{{ route('admin.holidays.destroy', $h) }}" class="inline" onsubmit="return confirm('Hapus hari libur ini?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="text-xs font-semibold text-rose-600 hover:underline cursor-pointer">Hapus</button>
+                                        <button type="submit" class="btn-danger-soft">Hapus</button>
                                     </form>
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="4" class="py-8 text-center text-slate-400">Belum ada hari libur terdaftar{{ $selectedYear ? " untuk tahun {$selectedYear}" : '' }}.</td></tr>
+                            <tr><td colspan="4" class="py-8 text-center text-slate-500">Belum ada hari libur terdaftar{{ $selectedYear ? " untuk tahun {$selectedYear}" : '' }}.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
@@ -150,11 +190,11 @@
     </div>
 
     {{-- Modal Pop-up Edit Hari Libur --}}
-    <div x-show="editOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+    <div x-show="editOpen" x-cloak class="modal-backdrop">
         <div @click.outside="editOpen = false" class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl border border-slate-200">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
                 <h3 class="text-base font-bold text-slate-900">Edit Hari Libur</h3>
-                <button type="button" @click="editOpen = false" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 cursor-pointer">&times;</button>
+                <button type="button" @click="editOpen = false" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 cursor-pointer" aria-label="Tutup"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg></button>
             </div>
             <form method="POST" :action="editAction" class="space-y-3">
                 @csrf

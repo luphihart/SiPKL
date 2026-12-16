@@ -183,7 +183,7 @@
                     </div>
                 </div>
             @empty
-                <p class="py-10 text-center text-sm text-slate-400">Belum ada laporan kunjungan pembimbing.</p>
+                <p class="py-10 text-center text-sm text-slate-500">Belum ada laporan kunjungan pembimbing.</p>
             @endforelse
         </div>
 
@@ -248,7 +248,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="{{ $isAdmin ? 5 : 4 }}" class="py-10 text-center text-sm text-slate-400">
+                            <td colspan="{{ $isAdmin ? 5 : 4 }}" class="py-10 text-center text-sm text-slate-500">
                                 Belum ada laporan kunjungan pembimbing.
                             </td>
                         </tr>
@@ -262,11 +262,11 @@
 
     {{-- Modal Pop-up Catat Kunjungan Baru (Guru Pembimbing) --}}
     @if(! $isAdmin)
-        <div x-show="createOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/55 p-3 sm:p-5 backdrop-blur-xs" @click.self="createOpen = false">
+        <div x-show="createOpen" x-cloak class="modal-backdrop p-3 sm:p-5" @click.self="createOpen = false">
             <div class="w-full max-w-2xl rounded-2xl bg-white shadow-2xl border border-slate-200 flex flex-col max-h-[92vh] overflow-hidden">
                 <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-6">
-                    <h3 class="font-display text-base sm:text-lg font-bold text-slate-900">Catat Kunjungan Pembimbing</h3>
-                    <button type="button" @click="createOpen = false" class="rounded-xl p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer">&times;</button>
+                    <h3 class="text-base font-bold text-slate-900">Catat Kunjungan Pembimbing</h3>
+                    <button type="button" @click="createOpen = false" class="rounded-xl p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-700 cursor-pointer" aria-label="Tutup"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg></button>
                 </div>
 
                 <form method="POST" action="{{ route('supervisor.visits.store') }}" enctype="multipart/form-data" class="flex-1 overflow-y-auto px-5 py-4 sm:px-6 space-y-4">
@@ -349,7 +349,7 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Foto Dokumentasi Kunjungan * <span class="font-normal text-slate-400">(1 foto JPG/PNG/WebP, maks 10 MB)</span></label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Foto Dokumentasi Kunjungan * <span class="font-normal text-slate-500">(1 foto JPG/PNG/WebP, maks 10 MB)</span></label>
                         <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50/70 p-3">
                             <input type="file" name="photo" required accept=".jpg,.jpeg,.png,.webp" class="w-full text-xs text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-900 file:px-3 py-1.5 file:text-xs file:font-semibold file:text-white">
                         </div>
@@ -365,7 +365,7 @@
     @endif
 
     {{-- Modal Pop-up Detail Kunjungan & Foto --}}
-    <div x-show="detailOpen && selected" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/55 p-3 sm:p-5 backdrop-blur-xs" @click.self="detailOpen = false">
+    <div x-show="detailOpen && selected" x-cloak class="modal-backdrop p-3 sm:p-5" @click.self="detailOpen = false">
         <div class="w-full max-w-2xl rounded-2xl bg-white shadow-2xl border border-slate-200 flex flex-col max-h-[92vh] overflow-hidden">
             <div class="flex items-start justify-between gap-4 border-b border-slate-100 px-5 py-4 sm:px-6">
                 <div class="min-w-0 space-y-1">
@@ -373,10 +373,10 @@
                         <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold" :class="selected?.activity_badge" x-text="selected?.activity_label"></span>
                         <span class="text-xs font-medium text-slate-500" x-text="selected?.visit_date_label + ' · ' + selected?.duration_label"></span>
                     </div>
-                    <h3 class="font-display text-base sm:text-lg font-bold text-slate-900" x-text="selected?.destination_name"></h3>
+                    <h3 class="text-base font-bold text-slate-900" x-text="selected?.destination_name"></h3>
                     <div class="text-xs text-slate-500" x-text="selected?.destination_address"></div>
                 </div>
-                <button type="button" @click="detailOpen = false" class="shrink-0 rounded-xl p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer">&times;</button>
+                <button type="button" @click="detailOpen = false" class="shrink-0 rounded-xl p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-700 cursor-pointer" aria-label="Tutup"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg></button>
             </div>
 
             <div class="flex-1 overflow-y-auto px-5 py-4 sm:px-6 space-y-4">
@@ -425,11 +425,11 @@
     </div>
 
     {{-- Modal Pop-up Edit Kunjungan --}}
-    <div x-show="editOpen && selected" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/55 p-3 sm:p-5 backdrop-blur-xs" @click.self="editOpen = false">
+    <div x-show="editOpen && selected" x-cloak class="modal-backdrop p-3 sm:p-5" @click.self="editOpen = false">
         <div class="w-full max-w-2xl rounded-2xl bg-white shadow-2xl border border-slate-200 flex flex-col max-h-[92vh] overflow-hidden">
             <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-6">
-                <h3 class="font-display text-base sm:text-lg font-bold text-slate-900">Edit Laporan Kunjungan</h3>
-                <button type="button" @click="editOpen = false" class="rounded-xl p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer">&times;</button>
+                <h3 class="text-base font-bold text-slate-900">Edit Laporan Kunjungan</h3>
+                <button type="button" @click="editOpen = false" class="rounded-xl p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-700 cursor-pointer" aria-label="Tutup"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg></button>
             </div>
 
             <form method="POST" :action="selected?.update_url" enctype="multipart/form-data" class="flex-1 overflow-y-auto px-5 py-4 sm:px-6 space-y-4">
@@ -498,7 +498,7 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Ganti Foto Dokumentasi <span class="font-normal text-slate-400">(Kosongkan jika tetap memakai foto saat ini, 1 foto JPG/PNG/WebP, maks 10 MB)</span></label>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Ganti Foto Dokumentasi <span class="font-normal text-slate-500">(Kosongkan jika tetap memakai foto saat ini, 1 foto JPG/PNG/WebP, maks 10 MB)</span></label>
                     <input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp" class="w-full text-xs text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-900 file:px-3 py-1.5 file:text-xs file:font-semibold file:text-white">
                 </div>
 

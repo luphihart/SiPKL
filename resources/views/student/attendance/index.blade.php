@@ -258,7 +258,7 @@
                                     <div x-show="!cameraStarting && !cameraActive && !capturedPhoto" x-cloak
                                          class="text-center px-6 text-slate-300 text-xs">
                                         <div class="mx-auto mb-2.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-white">
-                                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/></svg>
+                                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/></svg>
                                         </div>
                                         <span class="leading-relaxed">Tekan tombol di bawah untuk mengaktifkan kamera selfie.</span>
                                     </div>
@@ -344,7 +344,7 @@
                         {{ $attendance?->check_in_at?->format('H:i') ?? '--:--' }}
                     </span>
                 </div>
-                <div class="flex items-center justify-between rounded-xl border px-3.5 py-2.5 {{ $attendance?->check_out_at ? 'border-blue-200 bg-blue-50/70' : 'border-slate-200 bg-slate-50' }}">
+                <div class="flex items-center justify-between rounded-xl border px-3.5 py-2.5 {{ $attendance?->check_out_at ? 'border-brand/30 bg-brand-soft' : 'border-slate-200 bg-slate-50' }}">
                     <span class="text-xs font-semibold text-slate-500">Pulang</span>
                     <span class="font-mono text-sm font-bold tabular-nums {{ $attendance?->check_out_at ? 'text-brand' : 'text-slate-400' }}">
                         {{ $attendance?->check_out_at?->format('H:i') ?? '--:--' }}
@@ -449,7 +449,7 @@
                         @endif
                     </div>
                 @empty
-                    <p class="py-8 text-center text-sm text-slate-400">Belum ada riwayat presensi.</p>
+                    <p class="py-8 text-center text-sm text-slate-500">Belum ada riwayat presensi.</p>
                 @endforelse
             </div>
 
@@ -495,7 +495,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="5" class="py-8 text-center text-slate-400">Belum ada riwayat presensi.</td></tr>
+                            <tr><td colspan="5" class="py-8 text-center text-slate-500">Belum ada riwayat presensi.</td></tr>
                         @endforelse
                     </tbody>
                 </table>

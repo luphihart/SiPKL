@@ -9,7 +9,7 @@
         @forelse($announcements as $ann)
             @php $unread = ! $ann->isReadBy($user); @endphp
             <a href="{{ route('announcements.show', $ann) }}"
-               class="block rounded-2xl border p-3.5 transition {{ $unread ? 'border-blue-200/90 bg-blue-50/40 hover:bg-blue-50/70' : 'border-slate-200/70 bg-slate-50/60 hover:bg-white hover:border-slate-200' }}">
+               class="block rounded-2xl border p-3.5 transition {{ $unread ? 'border-brand/35 bg-brand/5 hover:bg-brand/10' : 'border-slate-200/70 bg-slate-50/60 hover:bg-white hover:border-slate-200' }}">
                 <div class="flex items-center justify-between gap-2">
                     <span class="text-xs font-bold text-slate-900 line-clamp-1">{{ $ann->title }}</span>
                     @if($unread)
@@ -17,13 +17,13 @@
                     @endif
                 </div>
                 <p class="mt-1 text-xs text-slate-600 line-clamp-2 leading-relaxed">{{ $ann->body }}</p>
-                <div class="mt-2 flex items-center justify-between text-xs font-medium text-slate-400">
+                <div class="mt-2 flex items-center justify-between text-xs font-medium text-slate-500">
                     <span>{{ $ann->author->name }}</span>
                     <span>{{ ($ann->published_at ?? $ann->created_at)->diffForHumans() }}</span>
                 </div>
             </a>
         @empty
-            <p class="py-8 text-center text-sm text-slate-400">Belum ada pengumuman.</p>
+            <p class="py-8 text-center text-sm text-slate-500">Belum ada pengumuman.</p>
         @endforelse
     </div>
 </div>

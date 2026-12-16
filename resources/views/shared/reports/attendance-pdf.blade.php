@@ -2,26 +2,67 @@
 <html lang="id">
 <head>
     <meta charset="utf-8">
+    @php
+        $toDataUri = function (?string $relPath): ?string {
+            if (! $relPath) {
+                return null;
+            }
+            $disk = \Illuminate\Support\Facades\Storage::disk('public');
+            if (! $disk->exists($relPath)) {
+                return null;
+            }
+            $binary = $disk->get($relPath);
+            $mime = $disk->mimeType($relPath) ?: 'image/png';
+
+            return 'data:'.$mime.';base64,'.base64_encode($binary);
+        };
+
+        $leftLogoUri = $toDataUri($branding['school_logo_path'] ?? null);
+        $rightLogoUri = $toDataUri($branding['kop_right_logo_path'] ?? null);
+    @endphp
     <style>
         body { font-family: DejaVu Sans, sans-serif; font-size: 9pt; color: #0f172a; }
-        .header { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 14px; }
-        .school { font-size: 13pt; font-weight: bold; text-transform: uppercase; }
+        .kop-table { width: 100%; border-collapse: collapse; border-bottom: 2px solid #0f172a; margin-bottom: 12px; }
+        .kop-table td { border: none; vertical-align: middle; padding: 0 6px 8px 6px; }
+        .kop-logo { width: 12%; text-align: center; }
+        .kop-logo img { max-height: 52px; max-width: 64px; width: auto; height: auto; }
+        .kop-center { text-align: center; }
+        .school { font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.3px; }
         .addr { font-size: 8pt; color: #475569; margin-top: 2px; }
-        .title { font-size: 11pt; font-weight: bold; margin-top: 10px; }
-        table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-        th, td { border: 1px solid #cbd5e1; padding: 5px 6px; text-align: left; font-size: 8pt; }
-        th { background-color: #f1f5f9; font-weight: bold; }
+        .doc-title { text-align: center; font-size: 10.5pt; font-weight: bold; margin: 0 0 10px 0; text-transform: uppercase; }
+        table.data { width: 100%; border-collapse: collapse; margin-top: 6px; }
+        table.data th, table.data td { border: 1px solid #cbd5e1; padding: 5px 6px; text-align: left; font-size: 8pt; }
+        table.data th { background-color: #f1f5f9; font-weight: bold; color: #0f172a; }
         .footer { margin-top: 18px; font-size: 8pt; color: #64748b; text-align: right; }
     </style>
 </head>
 <body>
-    <div class="header">
-        <div class="school">{{ $branding['school_name'] }}</div>
-        <div class="addr">{{ $branding['school_address'] }} &middot; Telp: {{ $branding['school_phone'] }}</div>
-        <div class="title">LAPORAN PRESENSI PKL &mdash; {{ strtoupper($periodTitle) }}</div>
-    </div>
+    <table class="kop-table">
+        <tr>
+            <td class="kop-logo">
+                @if($leftLogoUri)
+                    <img src="{{ $leftLogoUri }}" alt="Logo Sekolah">
+                @endif
+            </td>
+            <td class="kop-center">
+                <div class="school">{{ $branding['school_name'] }}</div>
+                <div class="addr">
+                    {{ $branding['school_address'] }}
+                    @if(!empty($branding['school_phone'])) &middot; Telp: {{ $branding['school_phone'] }} @endif
+                    @if(!empty($branding['school_website'])) &middot; {{ $branding['school_website'] }} @endif
+                </div>
+            </td>
+            <td class="kop-logo">
+                @if($rightLogoUri)
+                    <img src="{{ $rightLogoUri }}" alt="Logo Kanan">
+                @endif
+            </td>
+        </tr>
+    </table>
 
-    <table>
+    <div class="doc-title">LAPORAN PRESENSI PKL &mdash; {{ strtoupper($periodTitle) }}</div>
+
+    <table class="data">
         <thead>
             <tr>
                 <th>No</th>

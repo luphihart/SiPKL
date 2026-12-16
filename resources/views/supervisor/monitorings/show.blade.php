@@ -4,21 +4,21 @@
 @section('subtitle', $monitoring->student->name.' — '.$monitoring->monitoring_date->translatedFormat('d M Y'))
 
 @section('content')
-<div class="max-w-4xl space-y-6">
+<div class="mx-auto max-w-4xl space-y-6">
     <div class="surface-card rounded-2xl p-6 space-y-4">
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
                 <span class="rounded-full px-3 py-1 text-xs font-semibold {{ $monitoring->overall_rating->badgeClass() }}">
                     Rating Keseluruhan: {{ $monitoring->overall_rating->label() }}
                 </span>
-                <h2 class="mt-2 text-lg font-bold text-slate-900">{{ $monitoring->student->name }}</h2>
+                <h2 class="mt-2 text-lg sm:text-xl font-bold text-slate-900">{{ $monitoring->student->name }}</h2>
                 <p class="text-xs text-slate-500">{{ $monitoring->placement?->company?->name }} &middot; Dimonitor oleh {{ $monitoring->monitor->name }}</p>
             </div>
             @can('delete', $monitoring)
                 <form method="POST" action="{{ route('supervisor.monitorings.destroy', $monitoring) }}" onsubmit="return confirm('Hapus catatan monitoring ini?')">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="rounded-xl border border-rose-200 px-3 py-1.5 text-xs font-semibold text-rose-600 cursor-pointer">Hapus</button>
+                    <button type="submit" class="btn-danger-soft">Hapus</button>
                 </form>
             @endcan
         </div>
